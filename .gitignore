@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+coverage/
+playwright-report/
+test-results/
+client/dist/
+server/dist/
+
+# Logs
+*.log
+npm-debug.log*
+server_test.log
+resumeSmoke_log.txt
+e2eAuth_log.txt
+e2eAuthClient_run.log
+.dev.err.log
+.dev.out.log
+.auth-resume.err.log
+.auth-resume.out.log
+
+# Local env files
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+.env.development
+
+# Server/client env
+server/.env
+client/.env
+
+# Uploads / generated content
+uploads/
+server/uploads/
+*.cache
+*.tmp
+
+# Misc
+.DS_Store
+.vscode/
+
+# Jest/Vite/Framework caches (belt & suspenders)
+*.log.*
+# Avoid committing local-only hidden folders
+.dev.*
+.auth-resume.*
+.catalog-server.*
+.journey-server.*

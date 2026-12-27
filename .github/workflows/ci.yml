@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+      - name: Install server
+        run: npm ci --prefix server
+      - name: Install client
+        run: npm ci --prefix client
+      - name: Lint client
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Build client
+        run: npm run build --prefix client
+      - name: Install Playwright browser
+        run: npm exec --prefix client playwright install --with-deps chromium
+      - name: Start application
+        env:
+          NODE_ENV: test
+          PORT: 5000
+          MONGODB_URI: mongodb://127.0.0.1:27017/ai_interview_platform_ci
+          JWT_SECRET: ci-only-jwt-secret-with-at-least-32-characters
+          CLIENT_URL: http://localhost:5174
+        run: |
+          npm start --prefix server > /tmp/interviewos-server.log 2>&1 &
+          npm run dev --prefix client -- --host 0.0.0.0 > /tmp/interviewos-client.log 2>&1 &
+          for attempt in {1..30}; do
+            curl --fail --silent http://localhost:5000/api/health && curl --fail --silent http://localhost:5174 && exit 0
+            sleep 2
+          done
+          cat /tmp/interviewos-server.log /tmp/interviewos-client.log
+          exit 1
+      - name: Browser end-to-end tests
+        run: npm run test:e2e --prefix client

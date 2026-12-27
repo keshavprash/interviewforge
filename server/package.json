@@ -1,0 +1,49 @@
+{
+  "name": "ai-interview-platform-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/seed/seed.js",
+    "smoke": "node src/tests/smoke.mjs",
+    "test:resume": "node src/tests/resumeSmoke.mjs",
+    "test:coding": "node src/tests/codingSmoke.mjs",
+    "test:smoke": "npm run smoke && npm run test:resume && npm run test:coding",
+    "test:journey": "node src/tests/userJourney.mjs",
+    "test:security": "node src/tests/securitySmoke.mjs",
+    "test:catalog": "node src/tests/catalogSmoke.mjs",
+    "test:unit": "node --test src/tests/unit.test.mjs",
+    "lint": "node src/tests/staticCheck.mjs",
+    "test": "npm run test:unit"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^2.5.1",
+    "compression": "^1.7.4",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.2",
+    "openai": "^6.44.0",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "pdf-parse": "^1.1.1",
+    "socket.io": "^4.8.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "validator": "^13.12.0",
+    "uuid": "^11.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
