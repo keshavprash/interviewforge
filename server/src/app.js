@@ -38,7 +38,7 @@ if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use("/api", routes);
 if (process.env.NODE_ENV === "production") {
-  const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../client/dist");
+  const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../client/dist");
   app.use(express.static(clientDist));
   app.get("*", (req, res, next) => {
     if (req.path.startsWith("/api/") || req.path === "/api" || req.path.startsWith("/api-docs")) return next();
