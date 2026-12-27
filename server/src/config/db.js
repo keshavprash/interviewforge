@@ -5,8 +5,14 @@ export const connectDB = async () => {
     throw new Error("MONGODB_URI is missing. Add it to server/.env.");
   }
 
+  let connectionUri = process.env.MONGODB_URI;
+  if (connectionUri.includes("{{PASSWORD}}")) {
+    if (!process.env.MONGODB_PASSWORD) throw new Error("MONGODB_PASSWORD is missing.");
+    connectionUri = connectionUri.replace("{{PASSWORD}}", encodeURIComponent(process.env.MONGODB_PASSWORD));
+  }
+
   mongoose.set("strictQuery", true);
-  const connection = await mongoose.connect(process.env.MONGODB_URI);
+  const connection = await mongoose.connect(connectionUri);
   console.log(`MongoDB Connected: ${connection.connection.host}`);
   console.log(`Database Name: ${connection.connection.name}`);
   console.log(`Mongoose Ready State: ${mongoose.connection.readyState} (1 = connected)`);
