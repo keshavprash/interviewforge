@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchMe, logout } from "../features/auth/authSlice.js";
 import { fetchNotifications, pushNotification } from "../features/notifications/notificationSlice.js";
 import { Protected } from "../components/Protected.jsx";
+import { getAuthToken } from "../services/api.js";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -49,7 +50,7 @@ export function AppLayout() {
   useEffect(() => {
     if (!userId) return undefined;
     dispatch(fetchNotifications());
-    const socket = io(import.meta.env.VITE_SOCKET_URL || (import.meta.env.PROD ? window.location.origin : "http://localhost:5000"), { withCredentials: true });
+    const socket = io(import.meta.env.VITE_SOCKET_URL || (import.meta.env.PROD ? window.location.origin : "http://localhost:5000"), { withCredentials: true, auth: { token: getAuthToken() } });
     socket.on("notification", (payload) => dispatch(pushNotification(payload)));
     return () => socket.disconnect();
   }, [dispatch, userId]);

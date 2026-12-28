@@ -3,12 +3,14 @@ import { api } from "../../services/api.js";
 
 export const login = createAsyncThunk("auth/login", async (payload) => {
   const { data } = await api.post("/auth/login", payload);
+  if (data.token) window.sessionStorage.setItem("interviewos_token", data.token);
   return data.user;
 });
 
 
 export const register = createAsyncThunk("auth/register", async (payload) => {
   const { data } = await api.post("/auth/register", payload);
+  if (data.token) window.sessionStorage.setItem("interviewos_token", data.token);
   return data.user;
 });
 
@@ -29,7 +31,11 @@ export const fetchMe = createAsyncThunk("auth/me", async (_payload, { rejectWith
 
 
 export const logout = createAsyncThunk("auth/logout", async () => {
-  await api.post("/auth/logout");
+  try {
+    await api.post("/auth/logout");
+  } finally {
+    window.sessionStorage.removeItem("interviewos_token");
+  }
 });
 
 export const updateProfile = createAsyncThunk("auth/updateProfile", async (payload) => {

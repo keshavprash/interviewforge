@@ -7,6 +7,14 @@ export const api = axios.create({
   withCredentials: true
 });
 
+export const getAuthToken = () => window.sessionStorage.getItem("interviewos_token");
+
+api.interceptors.request.use((config) => {
+  const token = getAuthToken();
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {

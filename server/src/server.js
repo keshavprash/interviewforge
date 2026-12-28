@@ -26,7 +26,7 @@ const readCookie = (cookieHeader, name) => String(cookieHeader || "")
 
 io.use(async (socket, next) => {
   try {
-    const token = readCookie(socket.handshake.headers.cookie, "token");
+    const token = socket.handshake.auth?.token || readCookie(socket.handshake.headers.cookie, "token");
     if (!token) return next(new Error("Authentication required"));
     const decoded = jwt.verify(decodeURIComponent(token), process.env.JWT_SECRET);
     const user = await User.findById(decoded.id).select("_id");

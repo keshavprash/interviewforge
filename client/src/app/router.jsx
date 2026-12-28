@@ -15,12 +15,14 @@ const SettingsPage = lazy(() => import("../pages/SettingsPage.jsx").then(({ Sett
 const AnalyticsPage = lazy(() => import("../pages/AnalyticsPage.jsx").then(({ AnalyticsPage }) => ({ default: AnalyticsPage })));
 const ReportsPage = lazy(() => import("../pages/ReportsPage.jsx").then(({ ReportsPage }) => ({ default: ReportsPage })));
 const LandingPage = lazy(() => import("../pages/LandingPage.jsx").then(({ LandingPage }) => ({ default: LandingPage })));
+const PracticeLandingPage = lazy(() => import("../pages/PracticeLandingPage.jsx").then(({ PracticeLandingPage }) => ({ default: PracticeLandingPage })));
 const NotificationsPage = lazy(() => import("../pages/NotificationsPage.jsx").then(({ NotificationsPage }) => ({ default: NotificationsPage })));
 
 const load = (element) => <Suspense fallback={<div className="p-6 text-slate-400">Loading...</div>}>{element}</Suspense>;
 
 export const router = createBrowserRouter([
   { path: "/", element: load(<LandingPage />) },
+  { path: "/practice", element: load(<PracticeLandingPage />) },
   { path: "/login", element: load(<AuthPage mode="login" />) },
   { path: "/register", element: load(<AuthPage mode="register" />) },
   { path: "/forgot-password", element: load(<AuthPage mode="forgot" />) },
