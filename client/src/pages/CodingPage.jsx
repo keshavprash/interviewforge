@@ -72,13 +72,8 @@ export function CodingPage() {
               >
                 <Send size={18} /> {status === "loading" ? "Submitting…" : lastSubmission?.judge0Unavailable ? "Judge0 offline" : "Run & Submit"}
               </button>
-              {lastSubmission?.judge0Unavailable && (
-                <p className="text-sm text-amber-700">
-                  Code execution is temporarily disabled because the Judge0 service is unavailable at{" "}
-                  <span className="font-mono">{lastSubmission.judge0UnavailableBaseUrl || "localhost:23500"}</span>.
-                  You can still use the rest of the platform; when Judge0 is running, code execution will resume.
-                </p>
-
+              {judge0Status?.judge0?.executionEnabled === false && (
+                <p className="text-sm text-amber-700">Code execution is unavailable right now. You can still read the challenges and practice in the editor.</p>
               )}
               {lastSubmission && !lastSubmission?.judge0Unavailable && (
                 <p className="text-sm">Result: {lastSubmission.status} ({lastSubmission.passedTests}/{lastSubmission.totalTests})</p>

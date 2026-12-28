@@ -48,7 +48,6 @@ export const healthcheck = asyncHandler(async (_req, res) => {
     ok: true,
     judge0: {
       configured: Boolean(process.env.JUDGE0_API_URL),
-      baseUrl: judge0BaseUrl,
       executionEnabled
     }
   });
@@ -81,8 +80,7 @@ export const submitCode = asyncHandler(async (req, res) => {
       judge0Token: null,
       memoryUsage: null,
 
-      judge0Unavailable: true,
-      judge0UnavailableBaseUrl: process.env.JUDGE0_API_URL || "http://localhost:23500/v1"
+      judge0Unavailable: true
     };
   }
 

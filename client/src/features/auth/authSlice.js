@@ -33,6 +33,8 @@ export const fetchMe = createAsyncThunk("auth/me", async (_payload, { rejectWith
 export const logout = createAsyncThunk("auth/logout", async () => {
   try {
     await api.post("/auth/logout");
+  } catch {
+    // Clearing the local session must not depend on the API being reachable.
   } finally {
     window.sessionStorage.removeItem("interviewos_token");
   }
